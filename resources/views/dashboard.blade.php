@@ -2,9 +2,21 @@
 
     <main class="py-10">
 
-        <h1>Dashboard</h1>
+        <h1 class="font-bold text-4xl text-center">Dashboard</h1>
 
-        <p>Bem-vindo(a), {{ auth()->user()->name }}!</p>
+        <a href="{{ route('habits.create') }}" class="p-2 border-2 bg-white font-bold block">
+            Cadastrar Hábito
+        </a>
+
+        @session('success')
+            <div>
+                <p class="bg-green-100 border-2 border-green-400 text-green-700 p-3 mb-4">
+                    {{ session('success') }}
+                </p>
+            </div>
+        @endsession
+
+
 
         <div>
             <h2 class="text-xl mt-4">Listagem dos Hábitos</h2>
@@ -14,18 +26,18 @@
                     <li class="pl-4">
                         <div class="flex gap-2 items-center">
                             <p class="font-bold text-xl">
-                            - {{ $habit->name }}
-                        </p>
-                        <p>
-                            [{{ $habit ->habitLogs->count() }}]
-                        </p>
+                                - {{ $habit->name }}
+                            </p>
+                            <p>
+                                [{{ $habit->habitLogs->count() }}]
+                            </p>
                         </div>
                     </li>
                 @empty
                     <li class="pl-4">
                         <p>Nenhum hábito cadastrado.</p>
                     </li>
-                    <a href="/habito/cadastrar" class="bg-white p-2 border-2">Cadastrar hábito</a>
+                    <a href="{{ route('habits.create') }}" class="bg-white p-2 border-2">Cadastrar hábito</a>
                 @endforelse
             </ul>
         </div>

@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\SiteController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HabitController;
 
 Route::get('/', [SiteController::class, 'index'])->name('site.index');
 Route::get('/login', [LoginController::class, 'index'])->name('site.login');
@@ -15,4 +16,7 @@ Route::post('/cadastro', [RegisterController::class, 'store'])->name('auth.regis
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [SiteController::class, 'dashboard'])->name('site.dashboard');
     Route::post('/logout', [LoginController::class, 'logout'])->name('auth.logout');
+
+    Route::get('/dashboard/habits/create', [HabitController::class, 'create'])->name('habits.create');
+    Route::post('/dashboard/habits', [HabitController::class, 'store'])->name('habits.store');
 });
