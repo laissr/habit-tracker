@@ -19,6 +19,8 @@ return new class extends Migration
             $table->foreignIdFor(Habit::class)->constrained()->onDelete('cascade');
             $table->date(column:'completed_at');
             $table->timestamps();
+
+            $table->unique(['habit_id', 'completed_at']);
         });
     }
 
